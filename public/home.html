@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAKT Rental - Thuê xe dễ dàng</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="/" style="text-decoration: none; color: inherit;">
+          <span class="logo-icon">🚗</span>
+          <span>DAKT Rental</span>
+        </a>
+      </div>
+      <div class="nav-buttons">
+        <button id="theme-toggle" class="btn-secondary">🌞</button>
+        <div id="user-info" class="hidden">
+          <!-- User info will be populated by JavaScript -->
+        </div>
+        <button id="login-btn" class="btn-primary">Đăng nhập</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Thuê xe dễ dàng với DAKT Rental</h1>
+        <p>Hệ thống đăng ký thuê xe thông minh cho doanh nghiệp</p>
+        <div class="hero-buttons">
+          <a href="/booking" class="btn btn-primary btn-lg">🚗 Đặt xe ngay</a>
+          <a href="#features" class="btn btn-secondary btn-lg">📋 Tìm hiểu thêm</a>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="features-section">
+        <h2 class="text-center">Tính năng nổi bật</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3>Đặt xe nhanh chóng</h3>
+            <p>Đặt xe chỉ với vài thao tác đơn giản, tiết kiệm thời gian</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🌱</span>
+            <h3>Xe xanh thân thiện</h3>
+            <p>Ưu tiên sử dụng xe điện và hybrid để bảo vệ môi trường</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">📱</span>
+            <h3>Quản lý thông minh</h3>
+            <p>Theo dõi lịch sử thuê xe và quản lý đơn đặt dễ dàng</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon">🛡️</span>
+            <h3>Bảo mật tuyệt đối</h3>
+            <p>Thông tin cá nhân được bảo vệ an toàn và bảo mật</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Stats -->
+      <div class="dashboard">
+        <div class="card">
+          <h3>📊 Thống kê nhanh</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="quick-total-vehicles">0</span>
+              <span class="stat-label">Xe trong hệ thống</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="quick-green-vehicles">0</span>
+              <span class="stat-label">Xe xanh</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="quick-available-vehicles">0</span>
+              <span class="stat-label">Xe có sẵn</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🚀 Bắt đầu ngay</h3>
+          <div class="quick-actions">
+            <a href="/booking" class="btn-primary" style="width: 100%; margin-bottom: 10px; height: 50px; border: 2px solid var(--primary-600); border-radius: 15px; text-align: center; line-height: 50px;">
+              🚗 Đặt xe mới
+            </a>
+            <button id="quick-login-btn" class="btn-secondary" style="width: 100%;">
+              🔐 Đăng nhập
+            </button>
+            <div style="text-align: center; margin-top: 1rem; padding: 1rem; background: var(--success-50); border-radius: 8px;">
+              <span style="font-size: 0.875rem; color: var(--success-600);">
+                🌱 Hỗ trợ môi trường - Ưu tiên xe điện và hybrid
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-modal">&times;</button>
+      <h3 id="auth-title">🔐 Đăng nhập</h3>
+      
+      <div id="auth-alert"></div>
+      
+      <form id="auth-form">
+        <div id="auth-fullname-group" class="form-group hidden">
+          <label for="auth-fullname">Họ và tên *</label>
+          <input type="text" id="auth-fullname" name="fullname" class="form-control" placeholder="Nguyễn Văn A" />
+        </div>
+
+        <div id="auth-phone-group" class="form-group hidden">
+          <label for="auth-phone">Số điện thoại *</label>
+          <input type="tel" id="auth-phone" name="phone" class="form-control" placeholder="0912345678" />
+        </div>
+
+        <div id="auth-birthday-group" class="form-group hidden">
+          <label for="auth-birthday">Ngày sinh *</label>
+          <input type="date" id="auth-birthday" name="birthday" class="form-control" />
+        </div>
+
+        <div id="auth-cccd-group" class="form-group hidden">
+          <label for="auth-cccd">Số CCCD *</label>
+          <input type="text" id="auth-cccd" name="cccd" class="form-control" placeholder="001200123456" />
+        </div>
+
+        <div id="auth-department-group" class="form-group hidden">
+          <label for="auth-department">Phòng ban</label>
+          <select id="auth-department" name="department" class="form-control">
+            <option value="">Chọn phòng ban</option>
+          </select>
+        </div>
+
+        <div id="auth-position-group" class="form-group hidden">
+          <label for="auth-position">Chức vụ</label>
+          <input type="text" id="auth-position" name="position" class="form-control" placeholder="Nhân viên" />
+        </div>
+        
+        <div class="form-group">
+          <label for="auth-email">Email *</label>
+          <input type="email" id="auth-email" name="email" class="form-control" placeholder="admin@dakt.com" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="auth-password">Mật khẩu *</label>
+          <input type="password" id="auth-password" name="password" class="form-control" placeholder="Nhập mật khẩu" required />
+        </div>
+        
+        <button id="login-btn" type="submit" class="btn-primary" style="width: 100%;">
+          <span id="auth-submit-text">Đăng nhập</span>
+          <span id="auth-loading" class="hidden loading"></span>
+        </button>
+        
+        <p id="toggle-auth" style="text-align: center; margin-top: 15px; font-size: 14px;">
+          Chưa có tài khoản? <a href="#">Đăng ký</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alert Container -->
+  <div id="alert-container"></div>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 DAKT Rental - Hệ thống đăng ký thuê xe thông minh</p>
+      <p>Phát triển bởi Nhóm 2 - DAKT</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script>
+    // Load quick stats for home page
+    async function loadQuickStats() {
+      try {
+        const response = await fetch('/api/vehicles');
+        const vehicles = await response.json();
+        
+        document.getElementById('quick-total-vehicles').textContent = vehicles.length;
+        document.getElementById('quick-green-vehicles').textContent = 
+          vehicles.filter(v => v.fuelType === 'Điện' || v.fuelType === 'Hybrid').length;
+        document.getElementById('quick-available-vehicles').textContent = 
+          vehicles.filter(v => v.isAvailable).length;
+      } catch (error) {
+        console.error('Failed to load quick stats:', error);
+      }
+    }
+
+    // Quick login button
+    document.getElementById('quick-login-btn')?.addEventListener('click', () => {
+      if (window.authManager) {
+        window.authManager.showAuthModal();
+      }
+    });
+
+    // Load stats when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      loadQuickStats();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý - DAKT Rental</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="/" style="text-decoration: none; color: inherit;">
+          <span class="logo-icon">🚗</span>
+          <span>DAKT Rental</span>
+        </a>
+      </div>
+      <div class="nav-buttons">
+        <button id="theme-toggle" class="btn-secondary">🌞</button>
+        <span id="user-name"></span>
+        <button id="logout-btn" class="btn-secondary">🚪 Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Quản lý đơn đặt xe</h1>
+        <p>Theo dõi và quản lý tất cả đơn đặt từ nhân viên</p>
+      </section>
+
+      <div class="dashboard">
+        <!-- Stats Cards -->
+        <div class="card">
+          <h3>📊 Thống kê tổng quan</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="total-bookings">0</span>
+              <span class="stat-label">Tổng đơn</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="pending-bookings">0</span>
+              <span class="stat-label">Chờ xác nhận</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="confirmed-bookings">0</span>
+              <span class="stat-label">Đã xác nhận</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="completed-bookings">0</span>
+              <span class="stat-label">Đã hoàn thành</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="cancelled-bookings">0</span>
+              <span class="stat-label">Đã hủy</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="total-revenue">0 VNĐ</span>
+              <span class="stat-label">Doanh thu</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="total-users">0</span>
+              <span class="stat-label">Người dùng</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="available-vehicles">0</span>
+              <span class="stat-label">Xe khả dụng</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Green Stats -->
+        <div class="card">
+          <h3>🌱 Thống kê xe xanh</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-value" id="green-vehicles">0</span>
+              <span class="stat-label">Xe xanh</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="green-bookings">0</span>
+              <span class="stat-label">Đơn xe xanh</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="green-percentage">0%</span>
+              <span class="stat-label">Tỷ lệ sử dụng</span>
+            </div>
+          </div>
+          <div style="margin-top: 1rem; padding: 1rem; background: var(--success-50); border-radius: 8px;">
+            <p style="color: var(--success-700); margin: 0; font-size: 0.875rem;">
+              🌍 <strong>Bảo vệ môi trường:</strong> Khuyến khích nhân viên sử dụng xe điện và hybrid
+            </p>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="card">
+          <h3>⚡ Hành động</h3>
+          <div class="quick-actions">
+            <button id="refresh-btn" class="btn-primary" style="width: 100%; margin-bottom: 10px;">
+              🔄 Tải lại dữ liệu
+            </button>
+            <button id="export-btn" class="btn-secondary" style="width: 100%; margin-bottom: 10px;">
+              📤 Xuất báo cáo
+            </button>
+            <button id="view-logs-btn" class="btn-secondary" style="width: 100%;">
+              📋 Xem nhật ký hệ thống
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="card mt-20">
+        <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1.5rem;">
+          <h3 style="margin: 0;">📋 Danh sách đơn đặt</h3>
+          <div style="display: flex; gap: 1rem; align-items: center;">
+            <select id="bookings-filter" class="form-control" style="width: auto;">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pending">Chờ xác nhận</option>
+              <option value="confirmed">Đã xác nhận</option>
+              <option value="completed">Đã hoàn thành</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+            <input type="text" id="bookings-search" class="form-control" placeholder="Tìm kiếm..." style="width: 200px;" />
+          </div>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Khách hàng</th>
+                <th>Liên hệ</th>
+                <th>Xe</th>
+                <th>Thời gian</th>
+                <th>Trạng thái</th>
+                <th>Ghi chú</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-tbody">
+              <!-- Bookings will be populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        <div id="no-bookings" class="hidden" style="text-align: center; padding: 40px;">
+          <h3>📭 Chưa có đơn đặt nào</h3>
+          <p>Hiện tại không có đơn đặt xe nào trong hệ thống</p>
+        </div>
+        
+        <!-- Pagination -->
+        <div id="pagination" class="hidden" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+          <div>
+            Hiển thị <span id="page-start">1</span>-<span id="page-end">10</span> của <span id="total-items">0</span> đơn
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button id="prev-page" class="btn-secondary btn-sm">⬅️ Trước</button>
+            <span style="padding: 0.5rem 1rem;">Trang <span id="current-page">1</span>/<span id="total-pages">1</span></span>
+            <button id="next-page" class="btn-secondary btn-sm">Sau ➡️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Note Modal -->
+  <div id="note-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-note-modal" class="close-modal">&times;</button>
+      <h3>✏️ Ghi chú quản lý</h3>
+      <textarea id="note-content" rows="5" class="form-control" placeholder="Nhập ghi chú cho đơn đặt này..."></textarea>
+      <div style="display: flex; gap: 0.5rem; margin-top: 1.25rem;">
+        <button id="save-note" class="btn-primary">💾 Lưu ghi chú</button>
+        <button id="cancel-note" class="btn-secondary">❌ Hủy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- System Logs Modal -->
+  <div id="logs-modal" class="modal hidden">
+    <div class="modal-content" style="max-width: 800px;">
+      <button id="close-logs-modal" class="close-modal">&times;</button>
+      <h3>📋 Nhật ký hệ thống</h3>
+      <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Thời gian</th>
+              <th>Hành động</th>
+              <th>Người dùng</th>
+              <th>Chi tiết</th>
+            </tr>
+          </thead>
+          <tbody id="logs-tbody">
+            <!-- Logs will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+        <button id="close-logs" class="btn-secondary">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Container -->
+  <div id="alert-container"></div>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 DAKT Rental - Hệ thống đăng ký thuê xe thông minh</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

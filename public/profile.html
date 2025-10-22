@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài khoản - DAKT Rental</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="/" style="text-decoration: none; color: inherit;">
+          <span class="logo-icon">🚗</span>
+          <span>DAKT Rental</span>
+        </a>
+      </div>
+      <div class="nav-buttons">
+        <button id="theme-toggle" class="btn-secondary">🌞</button>
+        <div id="user-info" class="hidden">
+          <!-- User info will be populated by JavaScript -->
+        </div>
+        <button id="login-btn" class="btn-primary">Đăng nhập</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Quản lý tài khoản</h1>
+        <p>Theo dõi lịch sử thuê xe và cập nhật thông tin cá nhân</p>
+      </section>
+
+      <div class="dashboard">
+        <!-- User Profile Card -->
+        <div class="card">
+          <h3>👤 Thông tin cá nhân</h3>
+          <div id="user-profile">
+            <div class="profile-info">
+              <div class="info-row">
+                <span class="info-label">Họ và tên:</span>
+                <span id="profile-name" class="info-value">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span id="profile-email" class="info-value">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Số điện thoại:</span>
+                <span id="profile-phone" class="info-value">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Ngày sinh:</span>
+                <span id="profile-birthday" class="info-value">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Số CCCD:</span>
+                <span id="profile-cccd" class="info-value">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Phòng ban:</span>
+                <span id="profile-department" class="info-value">-</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Chức vụ:</span>
+                <span id="profile-position" class="info-value">-</span>
+              </div>
+            </div>
+            <button id="edit-profile-btn" class="btn-primary mt-20">✏️ Chỉnh sửa thông tin</button>
+          </div>
+
+          <!-- Edit Profile Form (hidden by default) -->
+          <div id="edit-profile-form" class="hidden mt-20">
+            <div class="form-group">
+              <label for="edit-name">Họ và tên *</label>
+              <input type="text" id="edit-name" name="name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-phone">Số điện thoại *</label>
+              <input type="tel" id="edit-phone" name="phone" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-birthday">Ngày sinh *</label>
+              <input type="date" id="edit-birthday" name="birthday" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-cccd">Số CCCD *</label>
+              <input type="text" id="edit-cccd" name="cccd" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-department">Phòng ban</label>
+              <select id="edit-department" name="department" class="form-control">
+                <option value="">Chọn phòng ban</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-position">Chức vụ</label>
+              <input type="text" id="edit-position" name="position" class="form-control" />
+            </div>
+            <div class="form-row">
+              <button id="save-profile-btn" class="btn-success">💾 Lưu thay đổi</button>
+              <button id="cancel-edit-btn" class="btn-secondary">❌ Hủy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Card -->
+        <div class="card">
+          <h3>⚡ Hành động nhanh</h3>
+          <div class="quick-actions">
+            <a href="/booking" class="btn-primary" style="width: 100%; margin-bottom: 10px; height: 50px; border: 2px solid var(--primary-600); border-radius: 15px; text-align: center; line-height: 50px;">
+              🚗 Đặt xe mới
+            </a>
+            <button id="refresh-bookings" class="btn-secondary" style="width: 100%; margin-bottom: 10px;">
+              🔄 Làm mới danh sách
+            </button>
+            <div style="text-align: center; margin-top: 1rem; padding: 1rem; background: var(--success-50); border-radius: 8px;">
+              <span style="font-size: 0.875rem; color: var(--success-600);">
+                🌱 Ưu tiên đặt xe xanh để bảo vệ môi trường
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking History -->
+      <div class="card mt-20">
+        <h3>📋 Lịch sử thuê xe</h3>
+        <div class="form-group">
+          <label for="booking-filter">Lọc theo trạng thái:</label>
+          <select id="booking-filter" class="form-control" style="max-width: 200px;">
+            <option value="all">Tất cả</option>
+            <option value="pending">Chờ xác nhận</option>
+            <option value="confirmed">Đã xác nhận</option>
+            <option value="completed">Đã hoàn thành</option>
+            <option value="cancelled">Đã hủy</option>
+          </select>
+        </div>
+        <div id="bookings-list">
+          <!-- Bookings will be populated by JavaScript -->
+        </div>
+        <div id="no-bookings" class="hidden" style="text-align: center; padding: 40px;">
+          <h3>📭 Chưa có đơn đặt nào</h3>
+          <p>Bạn chưa có đơn đặt xe nào. <a href="/booking">Đặt xe ngay</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-modal">&times;</button>
+      <h3 id="auth-title">🔐 Đăng nhập</h3>
+      
+      <div id="auth-alert"></div>
+      
+      <form id="auth-form">
+        <div id="auth-fullname-group" class="form-group hidden">
+          <label for="auth-fullname">Họ và tên *</label>
+          <input type="text" id="auth-fullname" name="fullname" class="form-control" placeholder="Nguyễn Văn A" />
+        </div>
+
+        <div id="auth-phone-group" class="form-group hidden">
+          <label for="auth-phone">Số điện thoại *</label>
+          <input type="tel" id="auth-phone" name="phone" class="form-control" placeholder="0912345678" />
+        </div>
+
+        <div id="auth-birthday-group" class="form-group hidden">
+          <label for="auth-birthday">Ngày sinh *</label>
+          <input type="date" id="auth-birthday" name="birthday" class="form-control" />
+        </div>
+
+        <div id="auth-cccd-group" class="form-group hidden">
+          <label for="auth-cccd">Số CCCD *</label>
+          <input type="text" id="auth-cccd" name="cccd" class="form-control" placeholder="001200123456" />
+        </div>
+
+        <div id="auth-department-group" class="form-group hidden">
+          <label for="auth-department">Phòng ban</label>
+          <select id="auth-department" name="department" class="form-control">
+            <option value="">Chọn phòng ban</option>
+          </select>
+        </div>
+
+        <div id="auth-position-group" class="form-group hidden">
+          <label for="auth-position">Chức vụ</label>
+          <input type="text" id="auth-position" name="position" class="form-control" placeholder="Nhân viên" />
+        </div>
+        
+        <div class="form-group">
+          <label for="auth-email">Email *</label>
+          <input type="email" id="auth-email" name="email" class="form-control" placeholder="admin@dakt.com" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="auth-password">Mật khẩu *</label>
+          <input type="password" id="auth-password" name="password" class="form-control" placeholder="Nhập mật khẩu" required />
+        </div>
+        
+        <button type="submit" class="btn-primary" style="width: 100%;">
+          <span id="auth-submit-text">Đăng nhập</span>
+          <span id="auth-loading" class="hidden loading"></span>
+        </button>
+        
+        <p id="toggle-auth" style="text-align: center; margin-top: 15px; font-size: 14px;">
+          Chưa có tài khoản? <a href="#">Đăng ký</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alert Container -->
+  <div id="alert-container"></div>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 DAKT Rental - Hệ thống đăng ký thuê xe thông minh</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+  <script src="/profile.js"></script>
+</body>
+</html>

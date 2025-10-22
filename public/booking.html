@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặt xe - DAKT Rental</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">
+        <a href="/" style="text-decoration: none; color: inherit;">
+          <span class="logo-icon">🚗</span>
+          <span>DAKT Rental</span>
+        </a>
+      </div>
+      <div class="nav-buttons">
+        <button id="theme-toggle" class="btn-secondary">🌞</button>
+        <div id="user-info" class="hidden">
+          <!-- User info will be populated by JavaScript -->
+        </div>
+        <button id="login-btn" class="btn-primary">Đăng nhập</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <h1>Đặt xe thuê</h1>
+        <p>Chọn thời gian và tìm xe phù hợp với nhu cầu của bạn</p>
+      </section>
+
+      <!-- Search Section -->
+      <div class="card">
+        <h3>🔍 Tìm xe theo thời gian</h3>
+        <form id="booking-search-form" class="form-row">
+          <div class="form-group">
+            <label for="start-time">Thời gian bắt đầu *</label>
+            <input type="datetime-local" id="start-time" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="end-time">Thời gian kết thúc *</label>
+            <input type="datetime-local" id="end-time" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="vehicle-type">Loại xe</label>
+            <select id="vehicle-type" class="form-control">
+              <option value="all">Tất cả loại xe</option>
+            </select>
+          </div>
+          <div class="form-group" style="align-self: end;">
+            <button type="submit" class="btn-primary" style="width: 30%; height: 50px; border: 2px solid var(--primary-600); border-radius: 15px;">Tìm xe có sẵn</button>
+          </div>
+        </form>
+        <div id="datetime-error" class="hidden"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card mt-20" id="vehicle-list-filters" style="display: none;">
+        <h3>🎚️ Lọc kết quả</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vehicle-capacity">Số chỗ</label>
+            <select id="vehicle-capacity" class="form-control">
+              <option value="all">Tất cả số chỗ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vehicle-fuel">Nhiên liệu</label>
+            <select id="vehicle-fuel" class="form-control">
+              <option value="all">Tất cả nhiên liệu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vehicle-price">Mức giá</label>
+            <select id="vehicle-price" class="form-control">
+              <option value="all">Tất cả mức giá</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vehicle List -->
+      <div id="vehicle-list" class="vehicle-grid mt-20">
+        <!-- Vehicles will be populated by JavaScript -->
+      </div>
+      
+      <div id="no-vehicles" class="hidden" style="text-align: center; padding: 40px;">
+        <h3>🚫 Không có xe khả dụng</h3>
+        <p>Thử thay đổi thời gian hoặc bộ lọc để tìm thêm xe</p>
+      </div>
+
+      <!-- Booking Form -->
+      <div id="booking-form-container" class="card mt-20 hidden">
+        <h3>📝 Điền thông tin đặt xe</h3>
+        <form id="booking-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customer-name">Họ và tên *</label>
+              <input type="text" id="customer-name" name="customer-name" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="customer-phone">Số điện thoại *</label>
+              <input type="tel" id="customer-phone" name="customer-phone" class="form-control" required />
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customer-email">Email *</label>
+              <input type="email" id="customer-email" name="customer-email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="customer-birthday">Ngày sinh *</label>
+              <input type="date" id="customer-birthday" name="customer-birthday" class="form-control" required />
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customer-cccd">Số CCCD *</label>
+              <input type="text" id="customer-cccd" name="customer-cccd" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="purpose">Mục đích sử dụng *</label>
+              <select id="purpose" name="purpose" class="form-control" required>
+                <option value="">Chọn mục đích</option>
+                <option value="cong-viec">Công việc</option>
+                <option value="du-lich">Du lịch</option>
+                <option value="gia-dinh">Gia đình</option>
+                <option value="khac">Khác</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="notes">Ghi chú thêm (tùy chọn)</label>
+            <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Ghi chú thêm về yêu cầu đặc biệt..."></textarea>
+          </div>
+          
+          <!-- Booking Summary -->
+          <div id="booking-summary"></div>
+          
+          <div class="form-group" style="margin-top: 2rem;">
+            <button type="submit" class="btn-primary btn-lg" style="width: 100%; height: 50px; border: 2px solid var(--primary-600); border-radius: 15px;">
+              🚗 Xác nhận đặt xe
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="close-modal" class="close-modal">&times;</button>
+      <h3 id="auth-title">🔐 Đăng nhập</h3>
+      
+      <div id="auth-alert"></div>
+      
+      <form id="auth-form">
+        <div id="auth-fullname-group" class="form-group hidden">
+          <label for="auth-fullname">Họ và tên *</label>
+          <input type="text" id="auth-fullname" name="fullname" class="form-control" placeholder="Nguyễn Văn A" />
+        </div>
+
+        <div id="auth-phone-group" class="form-group hidden">
+          <label for="auth-phone">Số điện thoại *</label>
+          <input type="tel" id="auth-phone" name="phone" class="form-control" placeholder="0912345678" />
+        </div>
+
+        <div id="auth-birthday-group" class="form-group hidden">
+          <label for="auth-birthday">Ngày sinh *</label>
+          <input type="date" id="auth-birthday" name="birthday" class="form-control" />
+        </div>
+
+        <div id="auth-cccd-group" class="form-group hidden">
+          <label for="auth-cccd">Số CCCD *</label>
+          <input type="text" id="auth-cccd" name="cccd" class="form-control" placeholder="001200123456" />
+        </div>
+
+        <div id="auth-department-group" class="form-group hidden">
+          <label for="auth-department">Phòng ban</label>
+          <select id="auth-department" name="department" class="form-control">
+            <option value="">Chọn phòng ban</option>
+          </select>
+        </div>
+
+        <div id="auth-position-group" class="form-group hidden">
+          <label for="auth-position">Chức vụ</label>
+          <input type="text" id="auth-position" name="position" class="form-control" placeholder="Nhân viên" />
+        </div>
+        
+        <div class="form-group">
+          <label for="auth-email">Email *</label>
+          <input type="email" id="auth-email" name="email" class="form-control" placeholder="admin@dakt.com" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="auth-password">Mật khẩu *</label>
+          <input type="password" id="auth-password" name="password" class="form-control" placeholder="Nhập mật khẩu" required />
+        </div>
+        
+        <button type="submit" class="btn-primary" style="width: 100%;">
+          <span id="auth-submit-text">Đăng nhập</span>
+          <span id="auth-loading" class="hidden loading"></span>
+        </button>
+        
+        <p id="toggle-auth" style="text-align: center; margin-top: 15px; font-size: 14px;">
+          Chưa có tài khoản? <a href="#">Đăng ký</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alert Container -->
+  <div id="alert-container"></div>
+
+  <footer>
+    <div class="container">
+      <p>© 2025 DAKT Rental - Hệ thống đăng ký thuê xe thông minh</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>

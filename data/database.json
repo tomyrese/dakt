@@ -1,0 +1,258 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "admin@dakt.com",
+      "password": "admin123",
+      "fullName": "Quản Trị Viên",
+      "phone": "0912345678",
+      "birthday": "1985-01-15",
+      "cccd": "001200123456",
+      "department": "Quản lý",
+      "position": "Quản trị hệ thống",
+      "role": "manager",
+      "createdAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "email": "nhanvien1@dakt.com",
+      "password": "123456",
+      "fullName": "Nguyễn Văn A",
+      "phone": "0912345679",
+      "birthday": "1990-05-20",
+      "cccd": "001200123457",
+      "department": "Kinh doanh",
+      "position": "Nhân viên kinh doanh",
+      "role": "user",
+      "createdAt": "2024-01-02T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "email": "nhanvien2@dakt.com",
+      "password": "123456",
+      "fullName": "Trần Thị B",
+      "phone": "0912345680",
+      "birthday": "1992-08-12",
+      "cccd": "001200123458",
+      "department": "Kỹ thuật",
+      "position": "Kỹ sư",
+      "role": "user",
+      "createdAt": "2024-01-03T00:00:00.000Z"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": 1,
+      "licensePlate": "51A-12345",
+      "model": "Toyota Vios 2023",
+      "type": "Sedan",
+      "capacity": 5,
+      "fuelType": "Xăng",
+      "transmission": "Số tự động",
+      "pricePerHour": 50000,
+      "location": "Trụ sở chính - Quận 1",
+      "features": ["Camera lùi", "Bluetooth", "Điều hòa tự động", "Cảm biến va chạm"],
+      "isAvailable": true,
+      "image": "/images/toyota-vios.jpg",
+      "description": "Xe sedan hạng B, tiết kiệm nhiên liệu, phù hợp cho di chuyển nội thành"
+    },
+    {
+      "id": 2,
+      "licensePlate": "51B-67890",
+      "model": "Hyundai Accent 2023",
+      "type": "Sedan",
+      "capacity": 5,
+      "fuelType": "Xăng",
+      "transmission": "Số tự động",
+      "pricePerHour": 55000,
+      "location": "Trụ sở chính - Quận 1",
+      "features": ["Màn hình cảm ứng", "Camera 360", "Cảm biến áp suất lốp", "Khởi động nút bấm"],
+      "isAvailable": true,
+      "image": "/images/hyundai-accent.jpg",
+      "description": "Xe sedan hiện đại, nhiều tính năng an toàn"
+    },
+    {
+      "id": 3,
+      "licensePlate": "51C-11223",
+      "model": "VinFast VF e34",
+      "type": "SUV",
+      "capacity": 5,
+      "fuelType": "Điện",
+      "transmission": "Số tự động",
+      "pricePerHour": 80000,
+      "location": "Trụ sở chính - Quận 1",
+      "features": ["Xe điện", "Kết nối 4G", "Hệ thống giải trí thông minh", "Sạc nhanh", "Hỗ trợ AI"],
+      "isAvailable": true,
+      "image": "/images/vinfast-e34.jpg",
+      "description": "Xe điện thông minh, thân thiện môi trường"
+    },
+    {
+      "id": 4,
+      "licensePlate": "51D-44556",
+      "model": "Toyota Innova 2023",
+      "type": "MPV",
+      "capacity": 7,
+      "fuelType": "Xăng",
+      "transmission": "Số tự động",
+      "pricePerHour": 70000,
+      "location": "Chi nhánh Quận 7",
+      "features": ["7 chỗ", "Hàng ghế gập linh hoạt", "Camera lùi", "Cửa sổ trời"],
+      "isAvailable": true,
+      "image": "/images/toyota-innova.jpg",
+      "description": "Xe đa dụng 7 chỗ, phù hợp cho gia đình và công việc"
+    },
+    {
+      "id": 5,
+      "licensePlate": "51E-77889",
+      "model": "Ford Ranger Raptor",
+      "type": "Pickup",
+      "capacity": 5,
+      "fuelType": "Dầu",
+      "transmission": "Số tự động",
+      "pricePerHour": 90000,
+      "location": "Chi nhánh Quận 7",
+      "features": ["Hệ thống treo hiệu suất cao", "Lái xe địa hình", "Camera 360", "Công nghệ SYNC4"],
+      "isAvailable": false,
+      "image": "/images/ford-ranger.jpg",
+      "description": "Bán tải hiệu suất cao, phù hợp địa hình phức tạp"
+    },
+    {
+      "id": 6,
+      "licensePlate": "51F-99001",
+      "model": "Toyota Corolla Cross Hybrid",
+      "type": "SUV",
+      "capacity": 5,
+      "fuelType": "Hybrid",
+      "transmission": "Số tự động",
+      "pricePerHour": 75000,
+      "location": "Trụ sở chính - Quận 1",
+      "features": ["Công nghệ Hybrid", "Tiết kiệm nhiên liệu", "Hệ thống an toàn Toyota Safety Sense", "Màn hình 8 inch"],
+      "isAvailable": true,
+      "image": "/images/corolla-cross.jpg",
+      "description": "SUV Hybrid tiết kiệm nhiên liệu, êm ái"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "userId": 2,
+      "vehicleId": 1,
+      "customerName": "Nguyễn Văn A",
+      "customerPhone": "0912345679",
+      "customerEmail": "nhanvien1@dakt.com",
+      "customerBirthday": "1990-05-20",
+      "customerCCCD": "001200123457",
+      "startTime": "2024-10-25T08:00:00.000Z",
+      "endTime": "2024-10-25T17:00:00.000Z",
+      "durationHours": 9,
+      "purpose": "cong-viec",
+      "notes": "Đi công tác tại quận 2",
+      "totalPrice": 450000,
+      "status": "confirmed",
+      "managerNote": "Đã xác nhận lịch trình",
+      "createdAt": "2024-10-20T10:30:00.000Z",
+      "updatedAt": "2024-10-21T09:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 3,
+      "vehicleId": 3,
+      "customerName": "Trần Thị B",
+      "customerPhone": "0912345680",
+      "customerEmail": "nhanvien2@dakt.com",
+      "customerBirthday": "1992-08-12",
+      "customerCCCD": "001200123458",
+      "startTime": "2024-10-26T09:00:00.000Z",
+      "endTime": "2024-10-27T18:00:00.000Z",
+      "durationHours": 33,
+      "purpose": "du-lich",
+      "notes": "Đi du lịch Vũng Tàu cuối tuần",
+      "totalPrice": 2376000,
+      "status": "completed",
+      "managerNote": "Xe đã trả, tình trạng tốt",
+      "createdAt": "2024-10-18T14:20:00.000Z",
+      "updatedAt": "2024-10-27T19:30:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 2,
+      "vehicleId": 4,
+      "customerName": "Nguyễn Văn A",
+      "customerPhone": "0912345679",
+      "customerEmail": "nhanvien1@dakt.com",
+      "customerBirthday": "1990-05-20",
+      "customerCCCD": "001200123457",
+      "startTime": "2024-10-28T07:00:00.000Z",
+      "endTime": "2024-10-29T19:00:00.000Z",
+      "durationHours": 36,
+      "purpose": "gia-dinh",
+      "notes": "Đưa gia đình đi thăm quê",
+      "totalPrice": 2268000,
+      "status": "pending",
+      "managerNote": "",
+      "createdAt": "2024-10-22T16:45:00.000Z",
+      "updatedAt": "2024-10-22T16:45:00.000Z"
+    }
+  ],
+  "departments": [
+    {
+      "id": 1,
+      "name": "Kinh doanh"
+    },
+    {
+      "id": 2,
+      "name": "Kỹ thuật"
+    },
+    {
+      "id": 3,
+      "name": "Nhân sự"
+    },
+    {
+      "id": 4,
+      "name": "Tài chính"
+    },
+    {
+      "id": 5,
+      "name": "Marketing"
+    },
+    {
+      "id": 6,
+      "name": "Quản lý"
+    }
+  ],
+  "settings": {
+    "companyName": "DAKT Rental",
+    "companyAddress": "123 Nguyễn Văn Linh, Quận 1, TP.HCM",
+    "companyPhone": "028 1234 5678",
+    "companyEmail": "info@dakt-rental.com",
+    "businessHours": "7:00 - 22:00 hàng ngày",
+    "minRentalHours": 2,
+    "maxRentalDays": 30,
+    "discountLongTerm": 10,
+    "discountVeryLongTerm": 20,
+    "greenVehicleIncentive": 5
+  },
+  "systemLogs": [
+    {
+      "id": 1,
+      "timestamp": "2024-10-22T10:30:00.000Z",
+      "action": "USER_LOGIN",
+      "userId": 1,
+      "details": "Quản trị viên đăng nhập vào hệ thống"
+    },
+    {
+      "id": 2,
+      "timestamp": "2024-10-22T11:15:00.000Z",
+      "action": "BOOKING_CREATED",
+      "userId": 2,
+      "details": "Đơn đặt xe #3 được tạo bởi Nguyễn Văn A"
+    },
+    {
+      "id": 3,
+      "timestamp": "2024-10-22T14:20:00.000Z",
+      "action": "BOOKING_UPDATED",
+      "userId": 1,
+      "details": "Đơn đặt xe #1 được cập nhật trạng thái thành confirmed"
+    }
+  ]
+}
