@@ -27,3 +27,6 @@ cd dakt-rental-app
 
 # Cài đặt dependencies
 npm install
+
+# Chạy website
+npm start
